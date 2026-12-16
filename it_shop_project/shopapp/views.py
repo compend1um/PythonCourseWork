@@ -10,7 +10,8 @@ from .models import (
 def index(request):
     return render(request, "index.html")
 
-# ==================== КАТЕГОРИИ ====================
+
+#  КАТЕГОРИИ
 def categories(request):
     items = Category.objects.all()
     return render(request, "categories.html", {"categories": items})
@@ -36,7 +37,8 @@ def delete_category(request, id):
     except Category.DoesNotExist:
         return HttpResponseNotFound("<h2>Категория не найдена</h2>")
 
-# ==================== ПОСТАВЩИКИ ====================
+
+#  ПОСТАВЩИКИ
 def suppliers(request):
     items = Supplier.objects.all()
     return render(request, "suppliers.html", {"suppliers": items})
@@ -62,7 +64,8 @@ def delete_supplier(request, id):
     except Supplier.DoesNotExist:
         return HttpResponseNotFound("<h2>Поставщик не найден</h2>")
 
-# ==================== ДОЛЖНОСТИ ====================
+
+#  ДОЛЖНОСТИ
 def positions(request):
     items = Position.objects.all()
     return render(request, "positions.html", {"positions": items})
@@ -92,7 +95,8 @@ def delete_position(request, id):
     except Position.DoesNotExist:
         return HttpResponseNotFound("<h2>Должность не найдена</h2>")
 
-# ==================== ПОКУПАТЕЛИ ====================
+
+#  ПОКУПАТЕЛИ
 def customers(request):
     items = Customer.objects.all()
     return render(request, "customers.html", {"customers": items})
@@ -126,7 +130,8 @@ def delete_customer(request, id):
     except Customer.DoesNotExist:
         return HttpResponseNotFound("<h2>Покупатель не найден</h2>")
 
-# ==================== СОТРУДНИКИ ====================
+
+#  СОТРУДНИКИ
 def employees(request):
     items = Employee.objects.select_related('position').all()
     return render(request, "employees.html", {"employees": items})
@@ -166,7 +171,8 @@ def delete_employee(request, id):
     except Employee.DoesNotExist:
         return HttpResponseNotFound("<h2>Сотрудник не найден</h2>")
 
-# ==================== ТОВАРЫ ====================
+
+#  ТОВАРЫ
 def products(request):
     items = Product.objects.select_related('category').all()
     return render(request, "products.html", {"products": items})
@@ -200,7 +206,8 @@ def delete_product(request, id):
     except Product.DoesNotExist:
         return HttpResponseNotFound("<h2>Товар не найден</h2>")
 
-# ==================== ДОСТАВКА ТОВАРОВ ====================
+
+#  ДОСТАВКА ТОВАРОВ
 def deliveries(request):
     items = Delivery.objects.select_related('product', 'supplier').all()
     return render(request, "deliveries.html", {"deliveries": items})
@@ -241,7 +248,8 @@ def delete_delivery(request, id):
     except Delivery.DoesNotExist:
         return HttpResponseNotFound("<h2>Доставка не найдена</h2>")
 
-# ==================== ЗАКАЗЫ ====================
+
+#  ЗАКАЗЫ
 def orders(request):
     items = Order.objects.select_related('customer', 'product', 'employee').all()
     return render(request, "orders.html", {"orders": items})
@@ -286,7 +294,8 @@ def delete_order(request, id):
     except Order.DoesNotExist:
         return HttpResponseNotFound("<h2>Заказ не найден</h2>")
 
-# ==================== ВОЗВРАТЫ ====================
+
+#  ВОЗВРАТЫ
 def returns(request):
     items = Return.objects.select_related('order', 'customer').all()
     return render(request, "returns.html", {"returns": items})
@@ -329,12 +338,13 @@ def delete_return(request, id):
     except Return.DoesNotExist:
         return HttpResponseNotFound("<h2>Возврат не найден</h2>")
 
-# ==================== АНАЛИТИКА, ФИЛЬТРАЦИЯ, АГРЕГАЦИЯ И ОТЧЕТЫ ====================
+#  АНАЛИТИКА, ФИЛЬТРАЦИЯ, АГРЕГАЦИЯ И ОТЧЕТЫ
 def analytics(request):
+
     # Выборка заказов с связями
     orders_qs = Order.objects.select_related('customer', 'product', 'employee__position').all()
 
-    # Фильтрация (Требование 2)
+    # Фильтрация
     date_from = request.GET.get('date_from')
     date_to = request.GET.get('date_to')
     category_id = request.GET.get('category')
@@ -349,20 +359,20 @@ def analytics(request):
     if search:
         orders_qs = orders_qs.filter(product__name__icontains=search)
 
-    # Сортировка (Требование 2)
+    # Сортировка
     sort_by = request.GET.get('sort', 'order_date')
     allowed_sorts = ['order_date', 'total_amount', 'product__price', 'product__name']
     if sort_by in allowed_sorts:
         orders_qs = orders_qs.order_by(sort_by)
 
-    # Агрегатные функции (Требование 2)
+    # Агрегатные функции
     aggregates = orders_qs.aggregate(
         total_sum=Sum('total_amount'),
         avg_sum=Avg('total_amount'),
         count_orders=Count('id')
     )
 
-    # Сохраняем параметры для экспорта
+    # Сохранение параметров для экспорта
     request.session['export_query'] = request.GET.urlencode()
 
     return render(request, "analytics.html", {
@@ -377,7 +387,7 @@ def analytics(request):
     })
 
 def export_orders_csv(request):
-    # Экспорт отфильтрованных данных в CSV (Требование 3)
+    # Экспорт отфильтрованных данных в CSV
     orders_qs = Order.objects.select_related('customer', 'product', 'employee').all()
 
     date_from = request.GET.get('date_from')
@@ -396,7 +406,7 @@ def export_orders_csv(request):
 
     response = HttpResponse(content_type='text/csv; charset=utf-8-sig')
     response['Content-Disposition'] = 'attachment; filename="orders_report.csv"'
-    response.write('\ufeff') # Для корректной кодировки кириллицы в Excel
+    response.write('\ufeff')
 
     writer = csv.writer(response, delimiter=';')
     writer.writerow(['ID заказа', 'Дата', 'Сумма', 'Покупатель', 'Товар', 'Категория', 'Сотрудник'])

@@ -117,7 +117,7 @@ class Order(models.Model):
         verbose_name_plural = 'Заказы'
 
 
-# Возврат (связь с Заказом 1:1, с Покупателем 1:N)
+# Возврат
 class Return(models.Model):
     order = models.OneToOneField(Order, on_delete=models.CASCADE, verbose_name="Заказ")
     customer = models.ForeignKey(Customer, on_delete=models.CASCADE, verbose_name="Покупатель")
