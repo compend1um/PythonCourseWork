@@ -1,0 +1,46 @@
+{% extends 'layout.html' %}
+
+{% block title %}Покупатели{% endblock %}
+
+{% block content %}
+<form method="POST" action="{% url 'create_customer' %}">
+    {% csrf_token %}
+    <h2>Покупатели</h2>
+    <p>
+        <label>Фамилия:</label><br>
+        <input type="text" name="last_name" required/>
+    </p>
+    <p>
+        <label>Имя:</label><br>
+        <input type="text" name="first_name" required/>
+    </p>
+    <p>
+        <label>Отчество (при наличии):</label><br>
+        <input type="text" name="middle_name"/>
+    </p>
+    <p>
+        <label>Номер телефона:</label><br>
+        <input type="text" name="phone" required/>
+    </p>
+    <input class="btn btn-primary" type="submit" value="Сохранить">
+</form>
+
+<table class="text-center">
+    <thead>
+        <th>Id</th><th>Фамилия</th><th>Имя</th><th>Отчество</th><th>Телефон</th><th>Действия</th>
+    </thead>
+    {% for customer in customers %}
+    <tr>
+        <td>{{ customer.id }}</td>
+        <td>{{ customer.last_name }}</td>
+        <td>{{ customer.first_name }}</td>
+        <td>{{ customer.middle_name|default:"—" }}</td>
+        <td>{{ customer.phone }}</td>
+        <td>
+            <a href="{% url 'edit_customer' customer.id %}" class="btn btn-secondary btn-sm me-2">Изменить</a>
+            <a href="{% url 'delete_customer' customer.id %}" class="btn btn-danger btn-sm">Удалить</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

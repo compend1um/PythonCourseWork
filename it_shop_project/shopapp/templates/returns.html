@@ -1,0 +1,38 @@
+{% extends 'layout.html' %}
+
+{% block title %}Возвраты{% endblock %}
+
+{% block content %}
+<h2>Возвраты</h2>
+
+<table class="text-center">
+    <thead>
+    <tr>
+        <th>Id</th>
+        <th>Заказ №</th>
+        <th>Покупатель</th>
+        <th>Дата и время возврата</th>
+        <th>Причина</th>
+        <th>Сумма возврата</th>
+        <th>Действия</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for ret in returns %}
+    <tr>
+        <td>{{ ret.id }}</td>
+        <td>{{ ret.order.id }}</td>
+        <td>{{ ret.customer.last_name }} {{ ret.customer.first_name }}</td>
+        <td>{{ ret.return_datetime|date:"d.m.Y H:i:s" }}</td>
+        <td>{{ ret.reason }}</td>
+        <td class="text-nowrap">{{ ret.refund_amount }} ₽</td>
+        <td class="text-nowrap">
+            <a href="{% url 'edit_return' ret.pk %}" class="btn btn-primary btn-sm">Изменить</a>
+            <a href="{% url 'delete_return' ret.pk %}" class="btn btn-danger btn-sm">Удалить</a>
+        </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+<br><a href="{% url 'create_return' %}" class="btn btn-success">Оформить возврат</a>
+{% endblock %}

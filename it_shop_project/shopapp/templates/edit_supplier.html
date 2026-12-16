@@ -1,0 +1,16 @@
+{% extends 'layout.html' %}
+
+{% block title %}Изменить поставщика{% endblock %}
+
+{% block content %}
+<h2>Изменить поставщика</h2>
+<form method="POST">
+    {% csrf_token %}
+    <p>
+        <label>Название организации:</label><br>
+        <input type="text" name="name" value="{{ item.name }}" required>
+    </p>
+    <button type="submit" class="btn btn-primary">Сохранить изменения</button>
+    <a href="{% url 'suppliers' %}" class="btn btn-secondary">Отмена</a>
+</form>
+{% endblock %}

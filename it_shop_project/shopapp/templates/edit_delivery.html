@@ -1,0 +1,38 @@
+{% extends 'layout.html' %}
+{% load l10n %}
+
+{% block title %}Редактировать доставку{% endblock %}
+
+{% block content %}
+<h2>Редактировать доставку</h2>
+
+<form method="POST" style="max-width: 600px;">
+    {% csrf_token %}
+    <label class="form-label">Товар:</label><br>
+    <select name="product" required>
+        {% for p in products %}
+            <option value="{{ p.id }}" {% if item.product.id == p.id %}selected{% endif %}>
+                {{ p.name }} ({{ p.price }} руб.)
+            </option>
+        {% endfor %}
+    </select><br><br>
+
+    <label class="form-label">Поставщик:</label><br>
+    <select name="supplier" required>
+        {% for s in suppliers %}
+            <option value="{{ s.id }}" {% if item.supplier.id == s.id %}selected{% endif %}>
+                {{ s.name }}
+            </option>
+        {% endfor %}
+    </select><br><br>
+
+    <label class="form-label">Количество:</label><br>
+    <input type="number" name="quantity" value="{{ item.quantity }}" min="1" required><br><br>
+
+    <label class="form-label">Общая цена (₽):</label><br>
+    <input type="number" step="0.01" min="0" name="total_price" value="{{ item.total_price|unlocalize }}" required><br><br>
+
+    <button type="submit" class="btn btn-primary">Сохранить изменения</button>
+    <a href="{% url 'deliveries' %}" class="btn btn-secondary">Отмена</a>
+</form>
+{% endblock %}

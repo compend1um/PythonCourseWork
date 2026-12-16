@@ -1,0 +1,36 @@
+{% extends 'layout.html' %}
+
+{% block title %}Добавить сотрудника{% endblock %}
+
+{% block content %}
+<h2>Добавить нового сотрудника</h2>
+
+<form method="POST" style="max-width: 600px;">
+    {% csrf_token %}
+    <label class="form-label">Фамилия:</label><br>
+    <input type="text" name="last_name" required><br><br>
+
+    <label class="form-label">Имя:</label><br>
+    <input type="text" name="first_name" required><br><br>
+
+    <label class="form-label">Отчество (при наличии):</label><br>
+    <input type="text" name="middle_name"><br><br>
+
+    <label class="form-label">Номер телефона:</label><br>
+    <input type="text" name="phone" required><br><br>
+
+    <label class="form-label">Дата трудоустройства:</label><br>
+    <input type="date" name="hire_date" required><br><br>
+
+    <label class="form-label">Должность:</label><br>
+    <select name="position" required>
+        <option value="">--- Выберите должность ---</option>
+        {% for p in positions %}
+            <option value="{{ p.id }}">{{ p.name }} ({{ p.salary }} ₽)</option>
+        {% endfor %}
+    </select><br><br>
+
+    <button type="submit" class="btn btn-success">Добавить</button>
+    <a href="{% url 'employees' %}" class="btn btn-secondary">Отмена</a>
+</form>
+{% endblock %}

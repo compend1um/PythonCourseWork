@@ -1,0 +1,36 @@
+{% extends 'layout.html' %}
+
+{% block title %}Доставка товаров{% endblock %}
+
+{% block content %}
+<h2>Доставка товаров</h2>
+
+<table class="text-center">
+    <thead>
+    <tr>
+        <th>Id</th>
+        <th>Товар</th>
+        <th>Поставщик</th>
+        <th>Количество</th>
+        <th>Общая цена</th>
+        <th>Действия</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for delivery in deliveries %}
+    <tr>
+        <td>{{ delivery.id }}</td>
+        <td>{{ delivery.product.name }}</td>
+        <td>{{ delivery.supplier.name }}</td>
+        <td>{{ delivery.quantity }} шт.</td>
+        <td class="text-nowrap">{{ delivery.total_price }} ₽</td>
+        <td class="text-nowrap">
+            <a href="{% url 'edit_delivery' delivery.pk %}" class="btn btn-primary btn-sm">Изменить</a>
+            <a href="{% url 'delete_delivery' delivery.pk %}" class="btn btn-danger btn-sm">Удалить</a>
+        </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+<br><a href="{% url 'create_delivery' %}" class="btn btn-success">Добавить доставку</a>
+{% endblock %}

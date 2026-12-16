@@ -1,0 +1,23 @@
+{% extends 'layout.html' %}
+{% block title %}Добавить товар{% endblock %}
+{% block content %}
+<h2>Добавить новый товар</h2>
+<form method="POST" style="max-width: 600px;">
+    {% csrf_token %}
+    <label class="form-label">Название товара:</label><br>
+    <input type="text" name="name" required><br><br>
+
+    <label class="form-label">Цена (₽):</label><br>
+    <input type="number" step="any" min="0" name="price" required><br><br>
+
+    <label class="form-label">Категория:</label><br>
+    <select name="category" required>
+        {% for c in categories %}
+            <option value="{{ c.id }}">{{ c.name }}</option>
+        {% endfor %}
+    </select><br><br>
+
+    <button type="submit" class="btn btn-success">Добавить</button>
+    <a href="{% url 'products' %}" class="btn btn-secondary">Отмена</a>
+</form>
+{% endblock %}

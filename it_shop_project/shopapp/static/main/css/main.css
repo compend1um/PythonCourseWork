@@ -1,0 +1,126 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    min-height: 100vh;
+    background-color: #f4f6f9;
+}
+
+aside {
+    background: #1e1e2f;
+    color: #ffffff;
+    width: 260px;
+    min-height: 100vh;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+aside img {
+    width: 100px;
+    height: auto;
+    margin-bottom: 10px;
+}
+
+aside .logo {
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 15px;
+    color: #ffffff;
+}
+
+aside h3 {
+    font-size: 1.1rem;
+    margin-top: 10px;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    width: 100%;
+    text-align: center;
+}
+
+aside ul {
+    list-style: none;
+    padding: 0;
+    width: 100%;
+    margin: 0;
+}
+
+aside ul a {
+    text-decoration: none;
+    color: #dcdcdc;
+    display: block;
+}
+
+aside ul li {
+    padding: 10px 15px;
+    border-radius: 8px;
+    margin-bottom: 6px;
+    transition: background 0.2s, color 0.2s;
+}
+
+aside ul li:hover {
+    background: #3b3b5c;
+    color: #ffffff;
+}
+
+main {
+    flex: 1;
+    padding: 30px;
+    background: #ffffff;
+    overflow-x: auto;
+}
+
+h2 {
+    margin-bottom: 20px;
+    color: #1e1e2f;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    background: #fff;
+}
+
+th, td {
+    border: 1px solid #dee2e6;
+    padding: 10px;
+    vertical-align: middle;
+}
+
+th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+}
+
+form p {
+    margin-bottom: 12px;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="datetime-local"],
+select {
+    width: 100%;
+    max-width: 400px;
+    padding: 6px 10px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+}
+
+.back-home-btn {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: #1e1e2f;
+    color: #ffffff !important;
+    border: 1px solid #ffffff;
+    z-index: 1000;
+}

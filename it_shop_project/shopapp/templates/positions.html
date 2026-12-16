@@ -1,0 +1,36 @@
+{% extends 'layout.html' %}
+
+{% block title %}Должности{% endblock %}
+
+{% block content %}
+<form method="POST" action="{% url 'create_position' %}">
+    {% csrf_token %}
+    <h2>Должности</h2>
+    <p>
+        <label>Название должности:</label><br>
+        <input type="text" name="name" required/>
+    </p>
+    <p>
+        <label>Оклад (₽):</label><br>
+        <input type="number" step="0.01" min="0" name="salary" required/>
+    </p>
+    <input class="btn btn-primary" type="submit" value="Сохранить">
+</form>
+
+<table class="text-center">
+    <thead>
+        <th>Id</th><th>Название должности</th><th>Оклад</th><th>Действия</th>
+    </thead>
+    {% for position in positions %}
+    <tr>
+        <td>{{ position.id }}</td>
+        <td>{{ position.name }}</td>
+        <td>{{ position.salary }} ₽</td>
+        <td>
+            <a href="{% url 'edit_position' position.id %}" class="btn btn-secondary btn-sm me-2">Изменить</a>
+            <a href="{% url 'delete_position' position.id %}" class="btn btn-danger btn-sm">Удалить</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

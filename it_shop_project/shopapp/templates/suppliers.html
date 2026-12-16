@@ -1,0 +1,31 @@
+{% extends 'layout.html' %}
+
+{% block title %}Поставщики{% endblock %}
+
+{% block content %}
+<form method="POST" action="{% url 'create_supplier' %}">
+    {% csrf_token %}
+    <h2>Поставщики</h2>
+    <p>
+        <label>Ввести поставщика:</label><br>
+        <input type="text" name="name" required/>
+    </p>
+    <input class="btn btn-primary" type="submit" value="Сохранить">
+</form>
+
+<table class="text-center">
+    <thead>
+        <th>Id</th><th>Название организации</th><th>Действия</th>
+    </thead>
+    {% for supplier in suppliers %}
+    <tr>
+        <td>{{ supplier.id }}</td>
+        <td>{{ supplier.name }}</td>
+        <td>
+            <a href="{% url 'edit_supplier' supplier.id %}" class="btn btn-secondary btn-sm me-2">Изменить</a>
+            <a href="{% url 'delete_supplier' supplier.id %}" class="btn btn-danger btn-sm">Удалить</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

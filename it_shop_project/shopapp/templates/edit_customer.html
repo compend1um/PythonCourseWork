@@ -1,0 +1,28 @@
+{% extends 'layout.html' %}
+
+{% block title %}Изменить покупателя{% endblock %}
+
+{% block content %}
+<h2>Изменить покупателя</h2>
+<form method="POST">
+    {% csrf_token %}
+    <p>
+        <label>Фамилия:</label><br>
+        <input type="text" name="last_name" value="{{ item.last_name }}" required>
+    </p>
+    <p>
+        <label>Имя:</label><br>
+        <input type="text" name="first_name" value="{{ item.first_name }}" required>
+    </p>
+    <p>
+        <label>Отчество (при наличии):</label><br>
+        <input type="text" name="middle_name" value="{{ item.middle_name|default:'' }}">
+    </p>
+    <p>
+        <label>Номер телефона:</label><br>
+        <input type="text" name="phone" value="{{ item.phone }}" required>
+    </p>
+    <button type="submit" class="btn btn-primary">Сохранить изменения</button>
+    <a href="{% url 'customers' %}" class="btn btn-secondary">Отмена</a>
+</form>
+{% endblock %}

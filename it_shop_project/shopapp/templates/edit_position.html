@@ -1,0 +1,21 @@
+{% extends 'layout.html' %}
+{% load l10n %}
+
+{% block title %}Изменить должность{% endblock %}
+
+{% block content %}
+<h2>Изменить должность</h2>
+<form method="POST">
+    {% csrf_token %}
+    <p>
+        <label>Название должности:</label><br>
+        <input type="text" name="name" value="{{ item.name }}" required>
+    </p>
+    <p>
+        <label>Оклад (₽):</label><br>
+        <input type="number" step="0.01" min="0" name="salary" value="{{ item.salary|unlocalize }}" required>
+    </p>
+    <button type="submit" class="btn btn-primary">Сохранить изменения</button>
+    <a href="{% url 'positions' %}" class="btn btn-secondary">Отмена</a>
+</form>
+{% endblock %}

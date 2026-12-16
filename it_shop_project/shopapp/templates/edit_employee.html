@@ -1,0 +1,37 @@
+{% extends 'layout.html' %}
+
+{% block title %}Редактировать сотрудника{% endblock %}
+
+{% block content %}
+<h2>Редактировать сотрудника</h2>
+
+<form method="POST" style="max-width: 600px;">
+    {% csrf_token %}
+    <label class="form-label">Фамилия:</label><br>
+    <input type="text" name="last_name" value="{{ item.last_name }}" required><br><br>
+
+    <label class="form-label">Имя:</label><br>
+    <input type="text" name="first_name" value="{{ item.first_name }}" required><br><br>
+
+    <label class="form-label">Отчество (при наличии):</label><br>
+    <input type="text" name="middle_name" value="{{ item.middle_name|default:'' }}"><br><br>
+
+    <label class="form-label">Номер телефона:</label><br>
+    <input type="text" name="phone" value="{{ item.phone }}" required><br><br>
+
+    <label class="form-label">Дата трудоустройства:</label><br>
+    <input type="date" name="hire_date" value="{{ item.hire_date|date:'Y-m-d' }}" required><br><br>
+
+    <label class="form-label">Должность:</label><br>
+    <select name="position" required>
+        {% for p in positions %}
+            <option value="{{ p.id }}" {% if item.position.id == p.id %}selected{% endif %}>
+                {{ p.name }} ({{ p.salary }} ₽)
+            </option>
+        {% endfor %}
+    </select><br><br>
+
+    <button type="submit" class="btn btn-primary">Сохранить изменения</button>
+    <a href="{% url 'employees' %}" class="btn btn-secondary">Отмена</a>
+</form>
+{% endblock %}

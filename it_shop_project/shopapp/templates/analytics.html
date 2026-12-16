@@ -1,0 +1,65 @@
+{% extends 'layout.html' %}
+{% block title %}Аналитика заказов{% endblock %}
+{% block content %}
+<h2>Выборка и анализ заказов</h2>
+
+<form method="GET" action="{% url 'analytics' %}" class="mb-3">
+    <label>Дата с:</label>
+    <input type="date" name="date_from" value="{{ date_from|default:'' }}">
+
+    <label>Дата по:</label>
+    <input type="date" name="date_to" value="{{ date_to|default:'' }}">
+
+    <label>Категория:</label>
+    <select name="category">
+        <option value="">Все категории</option>
+        {% for c in categories %}
+            <option value="{{ c.id }}" {% if selected_category == c.id|stringformat:"s" %}selected{% endif %}>{{ c.name }}</option>
+        {% endfor %}
+    </select>
+
+    <label>Поиск по товару:</label>
+    <input type="text" name="search" value="{{ search|default:'' }}">
+
+    <label>Сортировка:</label>
+    <select name="sort">
+        <option value="order_date">По дате</option>
+        <option value="total_amount">По сумме</option>
+        <option value="product__price">По цене товара</option>
+        <option value="product__name">По названию товара</option>
+    </select>
+
+    <button type="submit" class="btn btn-primary btn-sm">Применить</button>
+    <a href="{% url 'export_orders_csv' %}?date_from={{ date_from|default:'' }}&date_to={{ date_to|default:'' }}&category={{ selected_category|default:'' }}&search={{ search|default:'' }}" class="btn btn-success btn-sm">
+        Экспорт в CSV (Excel)
+    </a>
+</form>
+
+<h3>Агрегатные показатели по выборке:</h3>
+<ul>
+    <li>Общая сумма заказов: <strong>{{ aggregates.total_sum|default:0 }} ₽</strong></li>
+    <li>Средняя сумма заказа: <strong>{{ aggregates.avg_sum|default:0|floatformat:2 }} ₽</strong></li>
+    <li>Количество заказов: <strong>{{ aggregates.count_orders|default:0 }}</strong></li>
+</ul>
+
+<table class="text-center">
+    <thead>
+    <tr>
+        <th>ID</th><th>Дата</th><th>Сумма</th><th>Покупатель</th><th>Товар</th><th>Категория</th><th>Сотрудник</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for o in orders %}
+    <tr>
+        <td>{{ o.id }}</td>
+        <td>{{ o.order_date|date:"d.m.Y" }}</td>
+        <td>{{ o.total_amount }} ₽</td>
+        <td>{{ o.customer.last_name }} {{ o.customer.first_name }}</td>
+        <td>{{ o.product.name }}</td>
+        <td>{{ o.product.category.name }}</td>
+        <td>{{ o.employee.last_name }} {{ o.employee.first_name }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
