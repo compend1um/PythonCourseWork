@@ -10,6 +10,7 @@
     <tr>
         <th>Id</th>
         <th>Заказ №</th>
+        <th>Сумма заказа</th>
         <th>Покупатель</th>
         <th>Дата и время возврата</th>
         <th>Причина</th>
@@ -21,11 +22,12 @@
     {% for ret in returns %}
     <tr>
         <td>{{ ret.id }}</td>
-        <td>{{ ret.order.id }}</td>
+        <td>№{{ ret.order.id }}</td>
+        <td class="text-nowrap">{{ ret.order.total_amount }} ₽</td>
         <td>{{ ret.customer.last_name }} {{ ret.customer.first_name }}</td>
         <td>{{ ret.return_datetime|date:"d.m.Y H:i:s" }}</td>
         <td>{{ ret.reason }}</td>
-        <td class="text-nowrap">{{ ret.refund_amount }} ₽</td>
+        <td class="text-nowrap"><strong>{{ ret.refund_amount }} ₽</strong></td>
         <td class="text-nowrap">
             <a href="{% url 'edit_return' ret.pk %}" class="btn btn-primary btn-sm">Изменить</a>
             <a href="{% url 'delete_return' ret.pk %}" class="btn btn-danger btn-sm">Удалить</a>

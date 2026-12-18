@@ -106,6 +106,7 @@ class Delivery(models.Model):
 # Заказ
 class Order(models.Model):
     order_date = models.DateField(verbose_name="Дата заказа")
+    quantity = models.IntegerField(default=1, verbose_name="Количество")
     total_amount = models.DecimalField(max_digits=12, decimal_places=2, verbose_name="Сумма")
     customer = models.ForeignKey(Customer, on_delete=models.CASCADE, verbose_name="Покупатель")
     product = models.ForeignKey(Product, on_delete=models.CASCADE, verbose_name="Товар")
@@ -116,8 +117,13 @@ class Order(models.Model):
         verbose_name = 'Заказ'
         verbose_name_plural = 'Заказы'
 
+    def save(self, *args, **kwargs):
+        if self.product_id and self.quantity:
+            self.total_amount = self.product.price * self.quantity
+        super().save(*args, **kwargs)
 
-# Возврат
+
+# Возврат (связь с Заказом 1:1, с Покупателем 1:N)
 class Return(models.Model):
     order = models.OneToOneField(Order, on_delete=models.CASCADE, verbose_name="Заказ")
     customer = models.ForeignKey(Customer, on_delete=models.CASCADE, verbose_name="Покупатель")

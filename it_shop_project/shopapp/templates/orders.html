@@ -10,9 +10,11 @@
     <tr>
         <th>Id</th>
         <th>Дата заказа</th>
-        <th>Сумма</th>
-        <th>Покупатель</th>
         <th>Товар</th>
+        <th>Количество</th>
+        <th>Цена за ед.</th>
+        <th>Сумма заказа</th>
+        <th>Покупатель</th>
         <th>Сотрудник</th>
         <th>Действия</th>
     </tr>
@@ -22,9 +24,11 @@
     <tr>
         <td>{{ order.id }}</td>
         <td>{{ order.order_date|date:"d.m.Y" }}</td>
-        <td class="text-nowrap">{{ order.total_amount }} ₽</td>
-        <td>{{ order.customer.last_name }} {{ order.customer.first_name }}</td>
         <td>{{ order.product.name }}</td>
+        <td>{{ order.quantity }} шт.</td>
+        <td class="text-nowrap">{{ order.product.price }} ₽</td>
+        <td class="text-nowrap"><strong>{{ order.total_amount }} ₽</strong></td>
+        <td>{{ order.customer.last_name }} {{ order.customer.first_name }}</td>
         <td>{{ order.employee.last_name }} {{ order.employee.first_name }}</td>
         <td class="text-nowrap">
             <a href="{% url 'edit_order' order.pk %}" class="btn btn-primary btn-sm">Изменить</a>
