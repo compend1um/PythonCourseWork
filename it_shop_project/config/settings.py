@@ -78,9 +78,9 @@ DATABASES = {
         'ENGINE': 'django.db.backends.postgresql',
         'NAME': 'it_components_db',
         'USER': 'postgres',
-        'PASSWORD': 'postgres', # укажите свой пароль
+        'PASSWORD': '1234', # укажите свой пароль
         'HOST': 'localhost',
-        'PORT': '5434',
+        'PORT': '5432',
     }
 }
 
